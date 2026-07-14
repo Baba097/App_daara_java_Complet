@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Connexion à MySQL -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">
+            jdbc:mysql://127.0.0.1:3306/daara_ecole?useSSL=false
+        </property>
+        <property name="hibernate.connection.username">daara_user</property> <!-- daara_user-->
+        <property name="hibernate.connection.password">root</property>    <!-- root-->
+
+<!--        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>-->
+        <property name="hbm2ddl.auto">create</property> <!-- create / create-drop / update -->
+
+        <property name="show_sql">true</property> <!-- Show SQL in console -->
+        <property name="format_sql">true</property>
+        <property name="hibernate.use_sql_comments">true</property>
+
+        <!-- update : conserve les données entre deux lancements (idéal pour un CRUD) -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Classes annotées à enregistrer -->
+        <mapping class="sn.l2gl.group.daara.model.models.Classe"/>
+        <mapping class="sn.l2gl.group.daara.model.models.Maitre"/>
+        <mapping class="sn.l2gl.group.daara.model.models.Progression"/>
+        <mapping class="sn.l2gl.group.daara.model.models.Talibe"/>
+
+    </session-factory>
+</hibernate-configuration>
